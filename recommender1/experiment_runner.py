@@ -194,7 +194,7 @@ def _build_noisy_query(start_features, target_dict, numeric_features):
         val = target_dict[f]
         if f in numeric_features:
             try:
-                noisy = float(val) * (1 + random.uniform(-0.20, 0.20))
+                noisy = float(val) * (1 + random.uniform(-0.15, 0.15))
                 q.add_positive(f, noisy, weight=1.0)
             except Exception:
                 q.add_positive(f, val, weight=1.0)
