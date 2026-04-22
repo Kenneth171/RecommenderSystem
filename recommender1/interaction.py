@@ -33,7 +33,7 @@ class SimulatedUser:
     def choose_preference(self, recommendations_df: pd.DataFrame, row_pos=None):
         """
         Vectorised user choice.
-        If row_pos is provided, it MUST be the positional indices (0..N-1)
+        If row_pos is provided,
         of these recommendations in the SAME master df used to build user_sim_model.
         """
         if len(recommendations_df) == 0:
@@ -61,7 +61,7 @@ class SimulatedUser:
 class InteractiveUser:
     """
     A manual terminal-based user for debugging and live demonstrations.
-    Allows you to play the role of the user.
+    Allows you to play the role of the user. Never used
     """
     def __init__(self, display_cols: list):
         self.display_cols = display_cols

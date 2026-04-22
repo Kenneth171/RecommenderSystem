@@ -97,7 +97,7 @@ def run_experiment(
 
                     for _run in range(n_queries_per_item):
 
-                        # ── Noisy query: random q-subset, +- x amount of noise on numerics ──
+                        #Noisy query: random q-subset, +- x amount of noise on numerics 
                         # Categoricals use exact values — user knows type/brand precisely
                         # Numeric noise simulates realistic user uncertainty
                         start_features = np.random.choice(

@@ -27,7 +27,7 @@ class WeightedSimilarity(SimilarityMetric):
         self.cat_cols = list(categorical_cols)
         self.eps      = eps
 
-        # ── numeric cache ─────────────────────────────────────────────────────
+        # numeric cache 
         self.num_idx = {c: i for i, c in enumerate(self.num_cols)}
         if self.num_cols:
             num_df       = df[self.num_cols].apply(pd.to_numeric, errors="coerce")
@@ -41,7 +41,7 @@ class WeightedSimilarity(SimilarityMetric):
             self.X_num   = None
             self.num_rng = None
 
-        # ── categorical cache (string-coded) ──────────────────────────────────
+        # categorical cache (string-coded) 
         self.cat_idx  = {c: i for i, c in enumerate(self.cat_cols)}
         self.cat_maps = {}
         if self.cat_cols:
@@ -57,7 +57,7 @@ class WeightedSimilarity(SimilarityMetric):
         else:
             self.X_cat = None
 
-        # ── binary categorical fast path (0/1 columns like amenities) ─────────
+        #  binary categorical fast path (0/1 columns like amenities)
         self.bin_cat_cols = []
         for c in self.cat_cols:
             if not pd.api.types.is_numeric_dtype(df[c]):
@@ -75,7 +75,7 @@ class WeightedSimilarity(SimilarityMetric):
             self.X_bin   = None
             self.bin_idx = {}
 
-    # ── scalar API (kept for compatibility) ───────────────────────────────────
+    #scalar API (kept for compatibility) 
     def compute_similarity(self, query, case):
         sim_pos      = 0.0
         total_weight = 0.0
@@ -124,7 +124,7 @@ class WeightedSimilarity(SimilarityMetric):
 
         return 0.0
 
-    # ── vectorised API ────────────────────────────────────────────────────────
+    # vectorised API 
     def compute_similarities(self, query, row_idx=None) -> np.ndarray:
         if row_idx is None:
             Xn = self.X_num

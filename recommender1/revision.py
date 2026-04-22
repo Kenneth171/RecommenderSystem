@@ -157,14 +157,15 @@ class LLTStrategy(QueryRevisionStrategy):
 
 
 class MLT_LLTStrategy(QueryRevisionStrategy):
-    def __init__(self, allowed_features, numeric_features=(), categorical_features=(), num_bin_widths=None):
-        self.pmlt = PMLTStrategy(allowed_features, numeric_features,  # ← PMLT not MLT
-                                 categorical_features, num_bin_widths)
-        self.llt  = LLTStrategy(allowed_features, numeric_features,
-                                categorical_features, num_bin_widths)
+    def __init__(self, allowed_features, numeric_features=(),
+                 categorical_features=(), num_bin_widths=None):
+        self.mlt = MLTStrategy(allowed_features, numeric_features, 
+                               categorical_features, num_bin_widths)
+        self.llt = LLTStrategy(allowed_features, numeric_features,
+                               categorical_features, num_bin_widths)
 
     def revise(self, current_query, preferred_case, rejected_cases):
-        q = self.pmlt.revise(current_query, preferred_case, rejected_cases)
+        q = self.mlt.revise(current_query, preferred_case, rejected_cases)
         q = self.llt.revise(q, preferred_case, rejected_cases)
         return q
 
